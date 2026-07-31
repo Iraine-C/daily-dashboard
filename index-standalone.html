@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#3f9b62" />
+<meta name="description" content="个人一站式工作台：每日新闻、股市复盘、锻炼、早教、英语学习、亲子口语" />
+
+<!-- PWA -->
+<link rel="manifest" href="data:application/manifest+json;base64,ewogICJuYW1lIjogIueUn+a0u+W3peS9nOWPsCDCtyBQZXJzb25hbCBEYXNoYm9hcmQiLAogICJzaG9ydF9uYW1lIjogIuW3peS9nOWPsCIsCiAgImRlc2NyaXB0aW9uIjogIuavj+aXpeaWsOmXu+OAgeiCoeW4guWkjeebmOOAgemUu+eCvOOAgeaXqeaVmeOAgeiLseivreWtpuS5oOOAgeS6suWtkOWPo+ivrSDigJQg5Liq5Lq65LiA56uZ5byP5bel5L2c5Y+wIiwKICAic3RhcnRfdXJsIjogIi4vaW5kZXguaHRtbCIsCiAgInNjb3BlIjogIi4vIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAib3JpZW50YXRpb24iOiAicG9ydHJhaXQiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNmNmZhZjYiLAogICJ0aGVtZV9jb2xvciI6ICIjM2Y5YjYyIiwKICAibGFuZyI6ICJ6aC1DTiIsCiAgImRpciI6ICJsdHIiLAogICJjYXRlZ29yaWVzIjogWyJwcm9kdWN0aXZpdHkiLCAibGlmZXN0eWxlIiwgImVkdWNhdGlvbiJdLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJpY29uLTE5Mi5wbmciLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIsCiAgICAgICJwdXJwb3NlIjogImFueSIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiaWNvbi01MTIucG5nIiwKICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9wbmciLAogICAgICAicHVycG9zZSI6ICJhbnkiCiAgICB9LAogICAgewogICAgICAic3JjIjogImljb24tNTEyLnBuZyIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIiwKICAgICAgInB1cnBvc2UiOiAibWFza2FibGUiCiAgICB9CiAgXQp9Cg==">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="工作台" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="application-name" content="工作台" />
+
+<title>个人工作台 · 每日计划</title>
+<style>
+  /* ========== 主题变量 ========== */
+  :root {
+    --mint-50:  #e8f5ec;
+    --mint-100: #c9e6d3;
+    --mint-200: #a7d6b8;
+    --mint-300: #6cb88a;
+    --mint-500: #3f9b62;
+    --mint-600: #358a55;
+    --mint-700: #2d7a4a;
+    --mint-800: #1f5535;
+    --bg:       #f6faf6;
+    --card:     #ffffff;
+    --text:     #1f2933;
+    --muted:    #8a948f;
+    --border:   #e6efe7;
+    --danger:   #e76e6e;
+    --warning:  #e8a44a;
+    --shadow:   0 4px 14px rgba(60, 155, 98, 0.08);
+    --shadow-lg: 0 8px 28px rgba(60, 155, 98, 0.16);
+    --radius:   16px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* Emoji 字体回退（解决 Linux 容器无 emoji 字体问题） */
+  .nav-icon, .card-title-icon, .hero-emoji, .scene-emoji, .exercise-emoji, .empty-emoji, .fab,
+  .legend-dot, .edu-task, .phrase-fav, .modal-close, .modal-title, .cal-weekday {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", "EmojiOne Color", sans-serif;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; padding: 0; color: inherit; }
+  input, textarea, select { font-family: inherit; font-size: 14px; color: var(--text); }
+  textarea { resize: vertical; }
+
+  /* ========== 整体布局 ========== */
+  .app {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ========== 侧边栏 ========== */
+  .sidebar {
+    width: 220px;
+    background: linear-gradient(180deg, var(--mint-700) 0%, var(--mint-800) 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    flex-shrink: 0;
+  }
+  .sidebar-profile {
+    padding: 24px 18px 18px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--mint-200);
+    color: var(--mint-700);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .profile-name { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .profile-sub { font-size: 11px; opacity: 0.7; letter-spacing: 0.5px; }
+
+  .nav { flex: 1; padding: 8px 0; overflow-y: auto; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 13px 20px 13px 22px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.15s;
+    font-size: 14px;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.05); }
+  .nav-item.active {
+    background: rgba(255,255,255,0.12);
+    font-weight: 600;
+  }
+  .nav-item.active::before {
+    content: ""; position: absolute; left: 0; top: 8px; bottom: 8px;
+    width: 3px; background: var(--mint-300); border-radius: 0 3px 3px 0;
+  }
+  .nav-icon { font-size: 18px; width: 24px; text-align: center; }
+
+  .sidebar-footer {
+    padding: 14px 22px;
+    font-size: 12px; opacity: 0.6;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* ========== 主区 ========== */
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    background: var(--bg);
+  }
+  .topbar {
+    display: none; /* 手机端显示 */
+    align-items: center; justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--mint-700);
+    color: #fff;
+    position: sticky; top: 0; z-index: 50;
+  }
+  .topbar-title { font-size: 16px; font-weight: 600; }
+  .hamburger { font-size: 22px; padding: 4px 8px; }
+
+  .module-container {
+    padding: 18px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .module { display: none; }
+  .module.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* ========== 顶部标题卡（励志） ========== */
+  .hero {
+    background: linear-gradient(135deg, var(--mint-300) 0%, var(--mint-500) 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 22px 22px 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -30px; top: -30px;
+    width: 140px; height: 140px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .hero-emoji { font-size: 22px; margin-bottom: 6px; }
+  .hero-title { font-size: 20px; font-weight: 700; margin: 0 0 6px; letter-spacing: 0.5px; }
+  .hero-sub { font-size: 13px; opacity: 0.9; font-style: italic; margin-bottom: 12px; }
+  .hero-date { font-size: 12px; opacity: 0.85; }
+
+  /* ========== 通用卡片 ========== */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 16px; font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+    color: var(--mint-700);
+  }
+  .card-title-icon { font-size: 18px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: var(--mint-500);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn:hover { background: var(--mint-600); }
+  .btn:active { transform: scale(0.97); }
+  .btn-ghost {
+    background: transparent; color: var(--mint-700);
+    border: 1px solid var(--mint-200);
+  }
+  .btn-ghost:hover { background: var(--mint-50); }
+  .btn-danger { background: var(--danger); }
+  .btn-sm { padding: 4px 10px; font-size: 12px; }
+
+  /* ========== 日历组件 ========== */
+  .calendar {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 12px;
+    margin-bottom: 16px;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .cal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .cal-nav { display: flex; align-items: center; gap: 8px; }
+  .cal-arrow {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--mint-50);
+    color: var(--mint-700);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+  .cal-arrow:hover { background: var(--mint-100); }
+  .cal-title { font-size: 14px; font-weight: 600; }
+  .cal-stat { font-size: 11px; color: var(--muted); }
+  .cal-weekdays, .cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+  }
+  .cal-weekdays { margin-bottom: 4px; }
+  .cal-weekday {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 2px 0;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text);
+    position: relative;
+    cursor: pointer;
+    transition: background 0.12s;
+    min-width: 0;
+  }
+  .cal-day:hover:not(.empty) { background: var(--mint-50); }
+  .cal-day.empty { cursor: default; }
+  .cal-day.checked::after {
+    content: ""; position: absolute;
+    bottom: 4px; left: 50%; transform: translateX(-50%);
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--mint-500);
+  }
+  .cal-day.today {
+    background: var(--mint-100);
+    color: var(--mint-800);
+    font-weight: 700;
+    border: 2px solid var(--mint-500);
+  }
+  .cal-day.today.selected {
+    background: var(--mint-500);
+    color: #fff;
+    font-weight: 700;
+    border: 2px solid var(--mint-700);
+  }
+  .cal-day.selected:not(.today) {
+    background: var(--mint-300);
+    color: var(--mint-800);
+  }
+  .cal-day.selected.checked::after { background: #fff; }
+  .cal-legend {
+    display: flex; gap: 16px; justify-content: flex-end;
+    margin-top: 10px;
+    font-size: 12px; color: var(--muted);
+  }
+  .legend-dot { display: inline-flex; align-items: center; gap: 4px; }
+  .legend-dot::before {
+    content: ""; width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--mint-500);
+  }
+  .legend-dot.today::before { background: transparent; border: 2px solid var(--mint-500); }
+
+  /* ========== 待办清单 ========== */
+  .todo-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .todo-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    background: var(--mint-50);
+    border-radius: 10px;
+    transition: background 0.15s;
+  }
+  .todo-item:hover { background: var(--mint-100); }
+  .todo-check {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--mint-300);
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .todo-check.done { background: var(--mint-500); border-color: var(--mint-500); color: #fff; }
+  .todo-check.done::after { content: "✓"; font-size: 13px; font-weight: 700; }
+  .todo-text { flex: 1; font-size: 13px; }
+  .todo-item.done .todo-text { text-decoration: line-through; color: var(--muted); }
+  .todo-del { color: var(--danger); opacity: 0.5; font-size: 16px; padding: 0 4px; }
+  .todo-del:hover { opacity: 1; }
+  .todo-progress {
+    height: 6px;
+    background: var(--mint-50);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .todo-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--mint-300), var(--mint-500));
+    border-radius: 3px;
+    transition: width 0.3s;
+  }
+  .todo-count { font-size: 12px; color: var(--muted); text-align: right; }
+
+  .todo-add {
+    display: flex; gap: 8px;
+  }
+  .todo-input {
+    flex: 1;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    outline: none;
+    transition: border 0.15s;
+  }
+  .todo-input:focus { border-color: var(--mint-500); }
+
+  /* ========== 新闻模块 ========== */
+  .news-list { display: flex; flex-direction: column; gap: 10px; }
+  .news-item {
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border 0.15s, transform 0.1s;
+    cursor: pointer;
+  }
+  .news-item:hover { border-color: var(--mint-300); }
+  .news-item:active { transform: scale(0.99); }
+  .news-title {
+    font-size: 14px; font-weight: 600; color: var(--text);
+    margin-bottom: 6px; line-height: 1.45;
+  }
+  .news-meta {
+    display: flex; gap: 10px;
+    font-size: 11px; color: var(--muted);
+  }
+  .news-tag {
+    background: var(--mint-50);
+    color: var(--mint-700);
+    padding: 1px 8px;
+    border-radius: 8px;
+    font-weight: 500;
+  }
+  .news-summary {
+    font-size: 12px; color: var(--muted);
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .history-day {
+    background: var(--mint-50);
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin: 12px 0 8px;
+    font-size: 12px;
+    color: var(--mint-700);
+    font-weight: 600;
+  }
+  .news-actions {
+    display: flex; gap: 6px; margin-top: 8px;
+    font-size: 12px;
+  }
+  .news-actions .btn { padding: 3px 10px; font-size: 11px; }
+
+  /* ========== Tab 切换条（新闻 / 场景切换） ========== */
+  .tab-bar {
+    display: flex;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 4px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .tab-item {
+    flex: 1;
+    text-align: center;
+    padding: 10px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-item.active {
+    background: linear-gradient(135deg, var(--mint-300), var(--mint-500));
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(63, 155, 98, 0.3);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+
+  /* ========== 子源选择器 ========== */
+  .source-row {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .source-chip {
+    padding: 5px 12px;
+    background: var(--mint-50);
+    color: var(--mint-700);
+    border-radius: 14px;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  .source-chip:hover { background: var(--mint-100); }
+  .source-chip.active {
+    background: var(--mint-500);
+    color: #fff;
+    border-color: var(--mint-500);
+  }
+
+  /* ========== 平台 Tab（亲子口语场景切换） ========== */
+  .platform-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 2px 8px;
+    margin: 0 -4px 12px;
+    scrollbar-width: none;
+  }
+  .platform-tabs::-webkit-scrollbar { display: none; }
+  .platform-tab {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    font-size: 12px;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s;
+  }
+  .platform-tab:hover { border-color: var(--mint-300); }
+  .platform-tab.active {
+    background: var(--mint-500);
+    color: #fff;
+    border-color: var(--mint-500);
+  }
+
+  /* ========== 热门榜单卡（股市涨跌幅榜） ========== */
+  .hot-list { display: flex; flex-direction: column; gap: 8px; }
+  .hot-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .hot-item:hover { border-color: var(--mint-300); transform: translateX(2px); }
+  .hot-rank {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    color: #fff;
+  }
+  .hot-rank.top1 { background: linear-gradient(135deg, #ff6b6b, #ee0a0a); }
+  .hot-rank.top2 { background: linear-gradient(135deg, #ff9a56, #ff6b1a); }
+  .hot-rank.top3 { background: linear-gradient(135deg, #ffc44d, #ff9a00); }
+  .hot-rank.other { background: var(--mint-200); color: var(--mint-700); }
+  .hot-info { flex: 1; min-width: 0; }
+  .hot-title {
+    font-size: 13px; font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .hot-meta {
+    display: flex; gap: 8px; align-items: center;
+    font-size: 11px; color: var(--muted);
+    margin-top: 4px;
+  }
+  .hot-badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 1px 7px;
+    background: linear-gradient(90deg, #ff5757, #ff8a3d);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .fetch-status {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    margin-top: 4px;
+  }
+  .fetch-status.error { color: var(--danger); }
+  .fetch-status.success { color: var(--mint-700); }
+
+  /* ========== 复盘模块 ========== */
+  .review-section { margin-bottom: 14px; }
+  .review-label {
+    font-size: 13px; font-weight: 600;
+    color: var(--mint-700);
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .review-input, .review-textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    outline: none;
+    transition: border 0.15s;
+  }
+  .review-input:focus, .review-textarea:focus { border-color: var(--mint-500); }
+  .review-textarea { min-height: 80px; line-height: 1.6; }
+
+  /* ========== 锻炼模块 ========== */
+  .exercise-card {
+    background: linear-gradient(135deg, #fff 0%, var(--mint-50) 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  .exercise-head {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .exercise-emoji {
+    width: 40px; height: 40px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: var(--shadow);
+  }
+  .exercise-info { flex: 1; }
+  .exercise-name { font-size: 14px; font-weight: 600; }
+  .exercise-desc { font-size: 11px; color: var(--muted); }
+  .exercise-meta {
+    display: flex; gap: 10px; align-items: center;
+    font-size: 12px; color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .exercise-meta input {
+    width: 70px; padding: 5px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-align: center;
+  }
+  .exercise-note {
+    width: 100%; padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 12px;
+    outline: none;
+  }
+  .exercise-note:focus { border-color: var(--mint-500); }
+
+  /* ========== 早教模块 ========== */
+  .baby-age-card {
+    background: linear-gradient(135deg, #fff5e6 0%, #ffe0b8 100%);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .baby-age-num { font-size: 28px; font-weight: 700; color: var(--warning); }
+  .baby-age-label { font-size: 12px; color: #8a6d3b; }
+  .edu-task {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    background: #fffaf0;
+    border: 1px solid #f4e4c1;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .edu-task .todo-check { border-color: var(--warning); }
+  .edu-task .todo-check.done { background: var(--warning); border-color: var(--warning); }
+  .edu-task.done .todo-text { text-decoration: line-through; }
+  .edu-task-info { flex: 1; }
+  .edu-task-name { font-size: 13px; font-weight: 500; line-height: 1.5; }
+  .edu-task-meta { font-size: 11px; color: var(--muted); }
+  .edu-task-input {
+    width: 100%; padding: 6px 8px; margin-top: 4px;
+    border: 1px solid #f4e4c1; border-radius: 6px;
+    background: #fff; font-size: 12px; outline: none;
+  }
+
+  /* ========== 英语模块 ========== */
+  .ielts-card {
+    background: linear-gradient(135deg, #e8f4ff 0%, #c9e0f5 100%);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .ielts-title { font-size: 16px; font-weight: 600; color: #1e4a7a; margin-bottom: 4px; }
+  .ielts-meta {
+    display: flex; gap: 12px; font-size: 12px; color: #4a6a8a;
+    margin-bottom: 10px;
+  }
+  .ielts-meta span { display: inline-flex; align-items: center; gap: 3px; }
+  .ielts-script {
+    background: rgba(255,255,255,0.7);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #2c3e50;
+  }
+  .english-section { margin-bottom: 12px; }
+  .english-section-title {
+    font-size: 13px; font-weight: 600;
+    color: var(--mint-700);
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .book-input {
+    width: 100%; padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px; background: #fff;
+    font-size: 13px; outline: none;
+  }
+  .book-input:focus { border-color: var(--mint-500); }
+
+  /* ========== 亲子口语模块 ========== */
+  .scenes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .scene-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .scene-card:hover { border-color: var(--mint-300); transform: translateY(-1px); }
+  .scene-emoji { font-size: 28px; margin-bottom: 4px; }
+  .scene-name { font-size: 13px; font-weight: 600; color: var(--mint-700); }
+  .scene-en { font-size: 10px; color: var(--muted); }
+  .phrases-list { display: flex; flex-direction: column; gap: 8px; }
+  .phrase-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    background: var(--mint-50);
+    border-radius: 10px;
+  }
+  .phrase-info { flex: 1; }
+  .phrase-en { font-size: 13px; font-weight: 600; color: var(--mint-800); }
+  .phrase-zh { font-size: 12px; color: var(--muted); }
+  .phrase-fav {
+    font-size: 18px; color: #ddd;
+    cursor: pointer; user-select: none;
+  }
+  .phrase-fav.faved { color: var(--danger); }
+
+  /* ========== 弹窗 ========== */
+  .modal-mask {
+    position: fixed; inset: 0;
+    background: rgba(20, 30, 25, 0.45);
+    backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 20px;
+  }
+  .modal-mask.show { display: flex; animation: fadeIn 0.18s ease; }
+  .modal {
+    background: #fff;
+    border-radius: 18px;
+    width: 100%; max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+  }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-title { font-size: 15px; font-weight: 600; color: var(--mint-700); }
+  .modal-close { font-size: 20px; color: var(--muted); padding: 0 4px; }
+  .modal-body { padding: 16px 18px; }
+  .form-field { margin-bottom: 12px; }
+  .form-label {
+    font-size: 12px; color: var(--muted);
+    margin-bottom: 4px;
+    display: block;
+  }
+  .form-input, .form-textarea, .form-select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 13px;
+    outline: none;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--mint-500); }
+  .form-textarea { min-height: 70px; resize: vertical; }
+  .modal-foot {
+    padding: 12px 18px 16px;
+    display: flex; gap: 8px; justify-content: flex-end;
+    border-top: 1px solid var(--border);
+  }
+  .modal-foot .btn-ghost { background: var(--bg); }
+
+  /* ========== 浮动按钮 ========== */
+  .fab {
+    position: fixed;
+    right: 20px; bottom: 24px;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--mint-500);
+    color: #fff;
+    font-size: 24px;
+    box-shadow: 0 6px 18px rgba(63, 155, 98, 0.4);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 40;
+    transition: transform 0.15s;
+  }
+  .fab:hover { transform: scale(1.05); }
+  .fab:active { transform: scale(0.95); }
+
+  /* ========== 底部安全区 ========== */
+  @supports (padding: env(safe-area-inset-bottom)) {
+    .fab { bottom: calc(24px + env(safe-area-inset-bottom)); }
+  }
+
+  /* ========== 空状态 ========== */
+  .empty {
+    text-align: center; padding: 30px 16px;
+    color: var(--muted); font-size: 13px;
+  }
+  .empty-emoji { font-size: 36px; margin-bottom: 8px; opacity: 0.5; }
+
+  /* ========== Loading ========== */
+  .loading {
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; color: var(--muted); font-size: 13px;
+    gap: 8px;
+  }
+  .loading-spinner {
+    width: 14px; height: 14px;
+    border: 2px solid var(--mint-200);
+    border-top-color: var(--mint-500);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ========== 抽屉遮罩（手机端） ========== */
+  .drawer-mask {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 60;
+  }
+  .drawer-mask.show { display: block; }
+
+  /* ========== 响应式 ========== */
+  /* 侧边栏始终固定显示，不使用抽屉 */
+  @media (max-width: 768px) {
+    .app { display: flex; }
+    .sidebar {
+      position: sticky; top: 0;
+      width: 80px;
+      height: 100vh;
+      z-index: 70;
+    }
+    .sidebar-profile { padding: 14px 8px 10px; }
+    .avatar { width: 40px; height: 40px; font-size: 20px; margin-bottom: 6px; }
+    .profile-name { font-size: 11px; }
+    .profile-sub { display: none; }
+    .nav-item {
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 4px;
+      font-size: 11px;
+      text-align: center;
+    }
+    .nav-icon { font-size: 18px; }
+    .sidebar-footer { display: none; }
+    .module-container { padding: 12px 10px; }
+    .hero { padding: 16px; }
+    .hero-title { font-size: 18px; }
+    .fab { right: 14px; bottom: 16px; }
+  }
+
+  @media (min-width: 769px) {
+    .topbar { display: none !important; }
+  }
+
+  /* 滚动条美化 */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: var(--mint-200); border-radius: 3px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- 侧边栏 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-profile">
+      <div class="avatar">🌿</div>
+      <div class="profile-name">生活工作台</div>
+      <div class="profile-sub">Personal Dashboard</div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="nav-item active" data-module="workout"><span class="nav-icon">💪</span>每日锻炼</div>
+      <div class="nav-item" data-module="news"><span class="nav-icon">📰</span>每日新闻</div>
+      <div class="nav-item" data-module="stock"><span class="nav-icon">📈</span>股市复盘</div>
+      <div class="nav-item" data-module="baby"><span class="nav-icon">🍼</span>早教计划</div>
+      <div class="nav-item" data-module="english"><span class="nav-icon">📚</span>英语学习</div>
+      <div class="nav-item" data-module="oral"><span class="nav-icon">💬</span>亲子口语</div>
+    </nav>
+    <div class="sidebar-footer" id="todayDateSidebar">2026/7/30</div>
+  </aside>
+
+  <!-- 抽屉遮罩 -->
+  <div class="drawer-mask" id="drawerMask"></div>
+
+  <!-- 主区 -->
+  <main class="main">
+    <div class="topbar">
+      <button class="hamburger" id="hamburger">☰</button>
+      <div class="topbar-title" id="topbarTitle">每日锻炼</div>
+      <div style="width:24px"></div>
+    </div>
+
+    <div class="module-container">
+
+      <!-- ========== 模块：每日新闻 ========== -->
+      <section class="module" id="module-news">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="card-title-icon">🌐</span>财经资讯</div>
+            <button class="btn btn-ghost" id="news-refresh">⟳ 刷新</button>
+          </div>
+          <div class="source-row" id="news-source-row">
+            <div class="source-chip active" data-source="articles">📊 财经要闻</div>
+            <div class="source-chip" data-source="lives">⚡ 7x24 快讯</div>
+          </div>
+          <div id="news-list" class="news-list">
+            <div class="loading"><div class="loading-spinner"></div>正在获取财经资讯…</div>
+          </div>
+          <div class="fetch-status" id="news-status"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="card-title-icon">📚</span>我的收藏</div>
+          </div>
+          <div id="news-history"></div>
+        </div>
+      </section>
+
+      <!-- ========== 模块 2：股市复盘 ========== -->
+      <section class="module" id="module-stock">
+        <!-- 大盘指数卡片（API 接入） -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="card-title-icon">📊</span>大盘指数</div>
+            <button class="btn btn-ghost" id="stock-refresh">⟳ 刷新</button>
+          </div>
+          <div id="stock-indices" class="stock-indices">
+            <div class="loading"><div class="loading-spinner"></div>正在获取实时行情…</div>
+          </div>
+          <div class="fetch-status" id="stock-status"></div>
+        </div>
+
+        <!-- 板块涨跌（API 接入） -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="card-title-icon">🔥</span>板块涨跌</div>
+          </div>
+          <div id="stock-sectors" class="stock-sectors">
+            <div class="loading"><div class="loading-spinner"></div>正在获取板块数据…</div>
+          </div>
+        </div>
+
+        <!-- 涨跌幅榜（API 接入） -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="card-title-icon">💎</span>个股榜单</div>
+            <div class="source-row" id="stock-rank-row" style="margin-bottom:0">
+              <div class="source-chip active" data-rank="涨幅榜">📈 涨幅榜</div>
+              <div class="source-chip" data-rank="跌幅榜">📉 跌幅榜</div>
+              <div class="source-chip" data-rank="成交额榜">💰 成交额</div>
+            </div>
+          </div>
+          <div id="stock-rank" class="stock-rank">
+            <div class="loading"><div class="loading-spinner"></div>正在获取榜单…</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 模块：每日锻炼（保留顶部卡 + 日历，去掉今日待办） ========== -->
+      <section class="module active" id="module-workout">
+        <div class="hero">
+          <div class="hero-emoji">💪</div>
+          <h2 class="hero-title">自律给我自由。</h2>
+          <div class="hero-sub">Discipline equals freedom.</div>
+          <div class="hero-date" id="date-workout">2026年7月30日 · 星期四</div>
+        </div>
+
+        <div class="calendar" data-cal="workout"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="card-title-icon">🧘‍♀️</span>三项训练打卡</div>
+            <div class="cal-stat" id="workout-month-stat">本月已打卡 0 天</div>
+          </div>
+
+          <div class="exercise-card">
+            <div class="exercise-head">
+              <div class="exercise-emoji">🤱</div>
+              <div class="exercise-info">
+                <div class="exercise-name">产后康复训练</div>
+                <div class="exercise-desc">腹直肌修复 + 盆底肌训练</div>
+              </div>
+              <button class="todo-check" data-ex="rehab" id="ex-rehab"></button>
+            </div>
+            <div class="exercise-meta">
+              时长(分钟)
+              <input type="number" min="0" placeholder="0" data-ex-dur="rehab" />
+              <span style="margin-left:auto">📅 第 <span id="ex-streak-rehab">0</span> 天</span>
+            </div>
+            <input class="exercise-note" placeholder="今日练习感受…" data-ex-note="rehab" />
+          </div>
+
+          <div class="exercise-card">
+            <div class="exercise-head">
+              <div class="exercise-emoji">🌅</div>
+              <div class="exercise-info">
+                <div class="exercise-name">早晨金刚功</div>
+                <div class="exercise-desc">八部金刚功 · 张至顺道长</div>
+              </div>
+              <button class="todo-check" data-ex="jin" id="ex-jin"></button>
+            </div>
+            <div class="exercise-meta">
+              时长(分钟)
+              <input type="number" min="0" placeholder="0" data-ex-dur="jin" />
+              <span style="margin-left:auto">📅 第 <span id="ex-streak-jin">0</span> 天</span>
+            </div>
+            <input class="exercise-note" placeholder="今日练习感受…" data-ex-note="jin" />
+          </div>
+
+          <div class="exercise-card">
+            <div class="exercise-head">
+              <div class="exercise-emoji">🌙</div>
+              <div class="exercise-info">
+                <div class="exercise-name">晚上长寿功</div>
+                <div class="exercise-desc">八部长寿功 · 张至顺道长</div>
+              </div>
+              <button class="todo-check" data-ex="chang" id="ex-chang"></button>
+            </div>
+            <div class="exercise-meta">
+              时长(分钟)
+              <input type="number" min="0" placeholder="0" data-ex-dur="chang" />
+              <span style="margin-left:auto">📅 第 <span id="ex-streak-chang">0</span> 天</span>
+            </div>
+            <input class="exercise-note" placeholder="今日练习感受…" data-ex-note="chang" />
+          </div>
+
+          <div class="exercise-card">
+            <div class="exercise-head">
+              <div class="exercise-emoji">🌀</div>
+              <div class="exercise-info">
+                <div class="exercise-name">太极揽气</div>
+                <div class="exercise-desc">收功揽气 · 气沉丹田</div>
+              </div>
+              <button class="todo-check" data-ex="lanqi" id="ex-lanqi"></button>
+            </div>
+            <div class="exercise-meta">
+              时长(分钟)
+              <input type="number" min="0" placeholder="0" data-ex-dur="lanqi" />
+              <span style="margin-left:auto">📅 第 <span id="ex-streak-lanqi">0</span> 天</span>
+            </div>
+            <input class="exercise-note" placeholder="今日练习感受…" data-ex-note="lanqi" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 模块：早教计划 ========== -->
+      <section class="module" id="module-baby">
+        <div class="card">
+          <div class="baby-age-card">
+            <div class="baby-age-num" id="baby-age-num">141</div>
+            <div class="baby-age-label">宝宝今天第 <span id="baby-age-num2">141</span> 天 · 约 <span id="baby-age-month">4</span> 个月 <span id="baby-age-day">15</span> 天</div>
+          </div>
+
+          <div class="card-header">
+            <div class="card-title"><span class="card-title-icon">🌱</span>蒙氏早教任务 · <span id="edu-month-label">4-5 月龄</span></div>
+            <button class="btn" id="edu-add">+ 新增</button>
+          </div>
+          <div id="edu-tasks"></div>
+
+          <div class="review-section" style="margin-top:14px">
+            <div class="review-label">👶 今日宝宝反应</div>
+            <textarea class="review-textarea" id="baby-feedback" placeholder="记录宝宝今天在早教活动中的表情、声音、动作反应…"></textarea>
+          </div>
+          <button class="btn" id="baby-save" style="width:100%;justify-content:center;padding:11px">💾 保存今日早教</button>
+        </div>
+      </section>
+
+      <!-- ========== 模块：英语学习 ========== -->
+      <section class="module" id="module-english">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="card-title-icon">🎧</span>雅思听力 · 每日一篇</div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <div class="cal-stat" id="english-month-stat">本月学习 0 分钟</div>
+              <button class="btn btn-ghost btn-sm" id="ielts-next">换一篇</button>
+            </div>
+          </div>
+          <div class="ielts-card">
+            <div class="ielts-title" id="ielts-title">The History of Coffee</div>
+            <div class="ielts-meta">
+              <span>⏱ <span id="ielts-dur">3:42</span></span>
+              <span>📊 <span id="ielts-diff">Section 3</span></span>
+              <span>🌍 <span id="ielts-scene">生活类</span></span>
+            </div>
+            <div class="ielts-script" id="ielts-script">
+              Audio Script: Coffee was first discovered in Ethiopia…<br>
+              （请将鼠标移至此处查看完整原文）
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="english-section">
+            <div class="english-section-title">🦉 多邻国打卡</div>
+            <div class="exercise-card" style="background:linear-gradient(135deg,#58cc02,#37a300);color:#fff">
+              <div style="display:flex;align-items:center;gap:10px">
+                <button class="todo-check" id="duo-check" style="border-color:#fff;background:transparent"></button>
+                <div style="flex:1">
+                  <div style="font-weight:600">今日 Duolingo 课程</div>
+                  <div style="font-size:11px;opacity:0.9">建议 ≥15 分钟</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="english-section">
+            <div class="english-section-title">📖 今日英文绘本推荐</div>
+            <div id="book-recommend" style="padding:8px 0"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 模块 6：亲子口语（场景和例句一起显示，可切换） ========== -->
+      <section class="module" id="module-oral">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="card-title-icon">🎯</span>生活八大场景</div>
+            <button class="btn btn-ghost btn-sm" id="oral-fav">❤️ 收藏</button>
+          </div>
+          <!-- 场景切换 + 当前场景例句一起显示 -->
+          <div class="platform-tabs" id="scenes-tabs" style="margin-top:4px"></div>
+          <div id="scene-phrases" class="phrases-list" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- 浮动新增按钮（动态显示） -->
+<button class="fab" id="fab" style="display:none">+</button>
+
+<!-- 通用弹窗 -->
+<div class="modal-mask" id="modal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="modal-title">编辑</div>
+      <button class="modal-close" id="modal-close">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="modal-cancel">取消</button>
+      <button class="btn" id="modal-ok">确定</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================
+   全局工具 & 数据层
+========================================= */
+const STORE = {
+  get(key, def) { try { return JSON.parse(localStorage.getItem(key)) ?? def; } catch { return def; } },
+  set(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+};
+
+const fmt = (n) => String(n).padStart(2, '0');
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${fmt(d.getMonth()+1)}-${fmt(d.getDate())}`;
+};
+const todayObj = () => new Date();
+const weekCn = ['日','一','二','三','四','五','六'];
+
+// 模块元信息
+const MODULES = {
+  news:    { name: '每日新闻', icon: '📰' },
+  stock:   { name: '股市复盘', icon: '📈' },
+  workout: { name: '每日锻炼', icon: '💪' },
+  baby:    { name: '早教计划', icon: '🍼' },
+  english: { name: '英语学习', icon: '📚' },
+  oral:    { name: '亲子口语', icon: '💬' },
+};
+
+/* =========================================
+   侧边栏导航
+========================================= */
+const sidebar = document.getElementById('sidebar');
+const drawerMask = document.getElementById('drawerMask');
+document.getElementById('hamburger').onclick = () => {
+  sidebar.classList.add('open');
+  drawerMask.classList.add('show');
+};
+drawerMask.onclick = () => {
+  sidebar.classList.remove('open');
+  drawerMask.classList.remove('show');
+};
+
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.onclick = () => {
+    const m = item.dataset.module;
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    item.classList.add('active');
+    document.querySelectorAll('.module').forEach(s => s.classList.remove('active'));
+    document.getElementById('module-' + m).classList.add('active');
+    document.getElementById('topbarTitle').textContent = MODULES[m].name;
+    sidebar.classList.remove('open');
+    drawerMask.classList.remove('show');
+    window.scrollTo(0, 0);
+    // 进入模块时刷新该模块相关 UI
+    onModuleEnter(m);
+  };
+});
+
+function onModuleEnter(m) {
+  if (m === 'workout') updateWorkoutStats();
+  if (m === 'english') updateEnglishStats();
+  if (m === 'baby') updateBabyAge();
+}
+
+/* =========================================
+   日期显示
+========================================= */
+function updateDateDisplay() {
+  const d = todayObj();
+  const str = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 · 星期${weekCn[d.getDay()]}`;
+  document.getElementById('todayDateSidebar').textContent = `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;
+  document.querySelectorAll('[id^="date-"]').forEach(el => el.textContent = str);
+}
+updateDateDisplay();
+
+/* =========================================
+   日历组件
+========================================= */
+function getCalState(m) {
+  return STORE.get('cal_' + m, { year: todayObj().getFullYear(), month: todayObj().getMonth() + 1, signed: {} });
+}
+function saveCalState(m, s) { STORE.set('cal_' + m, s); }
+
+function renderCalendar(m) {
+  const container = document.querySelector(`.calendar[data-cal="${m}"]`);
+  if (!container) return;
+  const state = getCalState(m);
+  const year = state.year, month = state.month;
+  const firstDay = new Date(year, month - 1, 1).getDay();
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const td = todayObj();
+  const isCurMonth = (td.getFullYear() === year && td.getMonth() + 1 === month);
+  const td_num = td.getDate();
+  const signedCount = Object.keys(state.signed).filter(k => k.startsWith(`${year}-${fmt(month)}`)).length;
+
+  let html = `
+    <div class="cal-head">
+      <div class="cal-nav">
+        <button class="cal-arrow" data-act="prev">‹</button>
+        <div class="cal-title">${year}年${month}月</div>
+        <button class="cal-arrow" data-act="next">›</button>
+      </div>
+      <div class="cal-stat">本月已签到 ${signedCount} 天</div>
+    </div>
+    <div class="cal-weekdays">
+      ${['日','一','二','三','四','五','六'].map(w => `<div class="cal-weekday">${w}</div>`).join('')}
+    </div>
+    <div class="cal-days">
+  `;
+  for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateKey = `${year}-${fmt(month)}-${fmt(d)}`;
+    const isToday = isCurMonth && d === td_num;
+    const isSigned = !!state.signed[dateKey];
+    const cls = ['cal-day'];
+    // 今日自动选中（高亮显示当前日期）
+    if (isToday) { cls.push('today', 'selected'); }
+    if (isSigned) cls.push('checked');
+    html += `<div class="${cls.join(' ')}" data-date="${dateKey}">${d}</div>`;
+  }
+  html += `</div>
+    <div class="cal-legend">
+      <span class="legend-dot">已签到</span>
+      <span class="legend-dot today">今天</span>
+    </div>
+  `;
+  container.innerHTML = html;
+
+  container.querySelector('[data-act="prev"]').onclick = () => {
+    let m2 = month - 1, y2 = year;
+    if (m2 < 1) { m2 = 12; y2--; }
+    state.year = y2; state.month = m2;
+    saveCalState(m, state);
+    renderCalendar(m);
+  };
+  container.querySelector('[data-act="next"]').onclick = () => {
+    let m2 = month + 1, y2 = year;
+    if (m2 > 12) { m2 = 1; y2++; }
+    state.year = y2; state.month = m2;
+    saveCalState(m, state);
+    renderCalendar(m);
+  };
+  container.querySelectorAll('.cal-day[data-date]').forEach(el => {
+    el.onclick = () => {
+      const dk = el.dataset.date;
+      // 自动签到 / 取消
+      if (state.signed[dk]) delete state.signed[dk];
+      else state.signed[dk] = Date.now();
+      saveCalState(m, state);
+      renderCalendar(m);
+    };
+  });
+}
+
+/* 自动签到：首次访问今日 */
+function autoCheckinAll() {
+  const td = today();
+  Object.keys(MODULES).forEach(m => {
+    const s = getCalState(m);
+    if (!s.signed[td]) {
+      s.signed[td] = Date.now();
+      saveCalState(m, s);
+    }
+    renderCalendar(m);
+  });
+}
+
+/* =========================================
+   通用待办清单
+========================================= */
+function getTodos(m) { return STORE.get('todo_' + m, []); }
+function saveTodos(m, list) { STORE.set('todo_' + m, list); }
+
+function renderTodos(m) {
+  const listEl = document.getElementById('todo-list-' + m);
+  const barEl = document.getElementById('todo-progress-' + m);
+  const cntEl = document.getElementById('todo-count-' + m);
+  if (!listEl || !barEl || !cntEl) return;  // 模块未启用待办
+  const list = getTodos(m);
+  const done = list.filter(t => t.done).length;
+  const total = list.length;
+  barEl.style.width = total ? (done / total * 100) + '%' : '0%';
+  cntEl.textContent = `${done} / ${total}`;
+  listEl.innerHTML = list.length ? list.map(t => `
+    <div class="todo-item ${t.done ? 'done' : ''}">
+      <div class="todo-check ${t.done ? 'done' : ''}" data-id="${t.id}"></div>
+      <div class="todo-text">${escapeHtml(t.text)}</div>
+      <button class="todo-del" data-del="${t.id}">×</button>
+    </div>
+  `).join('') : '<div class="empty">暂无待办，添加一个吧～</div>';
+
+  listEl.querySelectorAll('.todo-check').forEach(el => {
+    el.onclick = () => {
+      const id = el.dataset.id;
+      const ls = getTodos(m);
+      const it = ls.find(x => x.id === id);
+      if (it) it.done = !it.done;
+      saveTodos(m, ls);
+      renderTodos(m);
+    };
+  });
+  listEl.querySelectorAll('.todo-del').forEach(el => {
+    el.onclick = () => {
+      const id = el.dataset.del;
+      saveTodos(m, getTodos(m).filter(x => x.id !== id));
+      renderTodos(m);
+    };
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function bindTodoModule(m) {
+  // 只在对应待办 HTML 存在时绑定（部分模块已移除待办）
+  const listEl = document.getElementById('todo-list-' + m);
+  const addBtn = document.getElementById('todo-add-' + m);
+  const inpEl  = document.getElementById('todo-input-' + m);
+  if (!listEl || !addBtn || !inpEl) return;
+  renderTodos(m);
+  addBtn.onclick = () => {
+    const v = inpEl.value.trim();
+    if (!v) return;
+    const ls = getTodos(m);
+    ls.push({ id: 't_' + Date.now(), text: v, done: false });
+    saveTodos(m, ls);
+    inpEl.value = '';
+    renderTodos(m);
+  };
+  inpEl.onkeydown = (e) => {
+    if (e.key === 'Enter') addBtn.click();
+  };
+}
+
+/* 初始化各模块的默认待办（首次） */
+const DEFAULT_TODOS = {
+  news:    ['阅读 3 条要闻', '整理投资相关消息', '记录一条心得'],
+  stock:   ['写盘面走势总结', '记录板块涨跌', '复盘持仓个股', '写次日观察计划'],
+  workout: ['完成产后康复训练', '早晨金刚功打卡', '晚上长寿功打卡', '太极揽气收功'],
+  baby:    ['完成 3 项蒙氏活动', '记录宝宝反应', '陪宝宝趴卧 10 分钟'],
+  english: ['完成 1 篇雅思听力', '多邻国打卡', '读 1 本英文绘本', '积累 5 个生词'],
+  oral:    ['练习 3 句亲子口语', '起床场景对话', '哄睡场景对话'],
+};
+function initDefaultTodos() {
+  Object.keys(DEFAULT_TODOS).forEach(m => {
+    if (getTodos(m).length === 0) {
+      saveTodos(m, DEFAULT_TODOS[m].map((t, i) => ({ id: 'td_' + m + '_' + i, text: t, done: false })));
+    }
+  });
+}
+initDefaultTodos();
+
+['news','stock','workout','baby','english','oral'].forEach(bindTodoModule);
+
+/* =========================================
+   模块 1：每日新闻（真实 API + 收藏）
+========================================= */
+
+// 通用 fetch（带超时 + 错误处理）
+async function fetchJSON(url, timeout = 10000) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), timeout);
+  try {
+    const res = await fetch(url, {
+      signal: ctl.signal,
+      headers: { 'Accept': 'application/json' }
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  } finally { clearTimeout(t); }
+}
+
+// 降级数据（API 失败时使用）
+const FALLBACK_NEWS = [
+  { title: '央行公开市场净投放 3580 亿元 流动性保持合理充裕', source: '央行', tag: '宏观', time: '11:30', summary: '本周连续四日净投放，呵护跨月资金面。', url: 'https://www.gov.cn' },
+  { title: '国常会：研究部署进一步推动大规模设备更新和消费品以旧换新', source: '中国政府网', tag: '政策', time: '10:45', summary: '扩大有效投资，促进消费升级。', url: 'https://www.gov.cn' },
+  { title: '沪指收涨 0.8% 创业板指涨 1.4% AI 算力概念走强', source: '财联社', tag: 'A股', time: '15:00', summary: '两市成交 8200 亿，主线资金回流科技。', url: 'https://www.cls.cn' },
+  { title: '美联储 7 月议息会议纪要：通胀回落但仍需谨慎', source: '路透', tag: '海外', time: '09:15', summary: '9 月降息预期分歧加大，关注鲍威尔讲话。', url: 'https://www.reuters.com' },
+  { title: '英伟达 Q2 财报超预期 数据中心营收同比增 154%', source: 'Bloomberg', tag: '美股', time: '08:30', summary: 'AI 需求持续强劲，盘后大涨 6%。', url: 'https://www.bloomberg.com' },
+];
+
+const FALLBACK_HOT = {
+  douyin: [
+    { title: '当彝族元素走进日常穿搭', hot_value: '1212万', url: '#' },
+    { title: '夏日清爽穿搭合集', hot_value: '893万', url: '#' },
+    { title: '当猫咪遇上人工智能', hot_value: '756万', url: '#' },
+    { title: '夏日必备甜品教程', hot_value: '621万', url: '#' },
+    { title: '记录一周早餐 vlog', hot_value: '534万', url: '#' },
+    { title: '深山老林采菌子日常', hot_value: '489万', url: '#' },
+    { title: '居家健身 7 天挑战', hot_value: '423万', url: '#' },
+    { title: '电影感旅行 vlog', hot_value: '388万', url: '#' },
+  ],
+  kuaishou: [
+    { title: '初中生曝日罪证遭威胁当事人发声', hot_value: '892万', url: '#' },
+    { title: '乡村教师的一天', hot_value: '654万', url: '#' },
+    { title: '老铁家的家常菜', hot_value: '523万', url: '#' },
+    { title: '工地小哥的工地歌', hot_value: '478万', url: '#' },
+    { title: '东北乡村大集热闹现场', hot_value: '412万', url: '#' },
+  ],
+  bilibili: [
+    { title: '抵抗者2026实机演示', hot_value: '573万播放', url: '#' },
+    { title: '我用 AI 重建了圆明园', hot_value: '389万播放', url: '#' },
+    { title: '原神 4.0 全角色强度榜', hot_value: '298万播放', url: '#' },
+    { title: '深度解读：诺贝尔化学奖', hot_value: '256万播放', url: '#' },
+    { title: '健身 100 天变化', hot_value: '203万播放', url: '#' },
+  ],
+  weibo: [
+    { title: '小米澎程 N90 价格公布', hot_value: '2301848', url: '#' },
+    { title: '披荆斩棘的哥哥阵容', hot_value: '1003323', url: '#' },
+    { title: '人民军队制胜向强', hot_value: '896521', url: '#' },
+    { title: '中考成绩查询时间', hot_value: '754128', url: '#' },
+    { title: '台风最新路径', hot_value: '632458', url: '#' },
+  ],
+  zhihu: [
+    { title: '小米澎程技术发布会上发布了什么值得关注的新技术？', hot_value: '556万热度', url: '#' },
+    { title: '为什么很多人 30 岁后突然变得成熟？', hot_value: '423万热度', url: '#' },
+    { title: '如何评价 2026 年高考作文题？', hot_value: '387万热度', url: '#' },
+    { title: '2026 笔记本电脑选购指南', hot_value: '298万热度', url: '#' },
+    { title: 'AI 时代程序员的核心竞争力', hot_value: '256万热度', url: '#' },
+  ],
+  '36kr': [
+    { title: '宇树科技：初步询价日为 8 月 5 日', hot_value: '热度榜', url: '#' },
+    { title: '小米汽车发布小米澎程 N90', hot_value: '热度榜', url: '#' },
+    { title: '字节跳动加码 AI 视频生成', hot_value: '热度榜', url: '#' },
+    { title: 'OpenAI 推出新一代推理模型', hot_value: '热度榜', url: '#' },
+    { title: '华为发布 Mate 70 系列', hot_value: '热度榜', url: '#' },
+  ],
+};
+
+// 当前 Tab 状态
+const NewsState = {
+  source: 'articles',     // 'articles' | 'lives'
+  platform: 'douyin',     // 平台 key
+  newsData: [],
+  hotData: [],
+  loading: false,
+};
+
+function timeAgo(ts) {
+  if (!ts) return '';
+  const now = Math.floor(Date.now() / 1000);
+  const diff = now - ts;
+  if (diff < 60) return '刚刚';
+  if (diff < 3600) return Math.floor(diff / 60) + '分钟前';
+  if (diff < 86400) return Math.floor(diff / 3600) + '小时前';
+  if (diff < 604800) return Math.floor(diff / 86400) + '天前';
+  const d = new Date(ts * 1000);
+  return `${d.getMonth() + 1}-${d.getDate()}`;
+}
+
+function getFavs() { return STORE.get('fav_items', []); }
+function setFavs(f) { STORE.set('fav_items', f); }
+function isFaved(item) {
+  const f = getFavs();
+  return f.some(x => x.title === item.title && (x.url || '') === (item.url || ''));
+}
+function toggleFav(item) {
+  const f = getFavs();
+  const idx = f.findIndex(x => x.title === item.title && (x.url || '') === (item.url || ''));
+  if (idx >= 0) f.splice(idx, 1); else f.unshift({ ...item, fav_at: Date.now() });
+  setFavs(f);
+}
+
+/* --- 重要新闻 --- */
+async function loadNews() {
+  if (NewsState.loading) return;
+  NewsState.loading = true;
+  const wrap = document.getElementById('news-list');
+  const status = document.getElementById('news-status');
+  wrap.innerHTML = '<div class="loading"><div class="loading-spinner"></div>正在获取财经资讯…</div>';
+  status.className = 'fetch-status';
+  status.textContent = '';
+
+  try {
+    let items = [];
+    const src = NewsState.source;
+    if (src === 'articles') {
+      const data = await fetchJSON('https://api-one.wallstcn.com/apiv1/content/articles/hot?period=day');
+      items = (data?.data?.day_items || []).slice(0, 15).map(it => ({
+        title: it.title,
+        source: '华尔街见闻',
+        tag: '财经',
+        time: timeAgo(it.display_time),
+        summary: it.brief || '',
+        url: it.uri,
+        pageviews: it.pageviews,
+      }));
+    } else {
+      const data = await fetchJSON('https://api-one.wallstcn.com/apiv1/content/lives?channel=global-channel&limit=15');
+      items = (data?.data?.items || []).slice(0, 15).map(it => ({
+        title: it.title || stripHtml(it.content_text || '').slice(0, 60),
+        source: it.author?.display_name || '华尔街见闻',
+        tag: '快讯',
+        time: timeAgo(it.display_time),
+        summary: stripHtml(it.content_text || '').slice(0, 100),
+        url: it.uri,
+      }));
+    }
+    if (!items.length) throw new Error('空数据');
+    NewsState.newsData = items;
+    renderNews();
+    status.textContent = `✓ 已加载 ${items.length} 条 · ${new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })} 更新`;
+    status.className = 'fetch-status success';
+  } catch (e) {
+    console.warn('新闻 API 失败，使用降级数据', e);
+    NewsState.newsData = FALLBACK_NEWS;
+    renderNews();
+    status.textContent = '⚠️ 数据获取失败，已展示预置数据，点击刷新重试';
+    status.className = 'fetch-status error';
+  } finally {
+    NewsState.loading = false;
+  }
+}
+
+function stripHtml(s) { return String(s).replace(/<[^>]+>/g, '').trim(); }
+
+function renderNews() {
+  const wrap = document.getElementById('news-list');
+  const items = NewsState.newsData;
+  if (!items.length) {
+    wrap.innerHTML = '<div class="empty"><div class="empty-emoji">📭</div>暂无数据</div>';
+    return;
+  }
+  wrap.innerHTML = items.map((n, i) => `
+    <div class="news-item" data-news-idx="${i}">
+      <div class="news-title">
+        <a href="${escapeHtml(n.url || '#')}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+          ${escapeHtml(n.title)}
+        </a>
+      </div>
+      <div class="news-meta">
+        ${n.tag ? `<span class="news-tag">${escapeHtml(n.tag)}</span>` : ''}
+        <span>📰 ${escapeHtml(n.source || '')}</span>
+        <span>⏰ ${escapeHtml(n.time || '')}</span>
+        ${n.pageviews ? `<span>👁 ${formatNum(n.pageviews)}</span>` : ''}
+      </div>
+      ${n.summary ? `<div class="news-summary">${escapeHtml(n.summary)}</div>` : ''}
+      <div class="news-actions">
+        <button class="btn btn-ghost btn-sm" data-fav-news="${i}">${isFaved(n) ? '❤️ 已收藏' : '🤍 收藏'}</button>
+        <a class="btn btn-ghost btn-sm" href="${escapeHtml(n.url || '#')}" target="_blank" rel="noopener">🔗 原文</a>
+      </div>
+    </div>
+  `).join('');
+
+  wrap.querySelectorAll('[data-fav-news]').forEach(el => {
+    el.onclick = (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const i = +el.dataset.favNews;
+      const it = NewsState.newsData[i];
+      toggleFav(it);
+      renderNews();
+      renderNewsHistory();
+    };
+  });
+}
+
+function formatNum(n) {
+  n = +n;
+  if (n >= 10000) return (n / 10000).toFixed(1) + '万';
+  return String(n);
+}
+
+/* --- 股市榜单 --- */
+/* --- 我的收藏 --- */
+function renderNewsHistory() {
+  const wrap = document.getElementById('news-history');
+  const favs = getFavs();
+  if (!favs.length) { wrap.innerHTML = '<div class="empty">点击新闻上的 ❤️ 收藏，感兴趣的内容会出现在这里</div>'; return; }
+  wrap.innerHTML = favs.slice(0, 30).map(n => `
+    <div class="news-item">
+      <div class="news-title">
+        <a href="${escapeHtml(n.url || '#')}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+          ${escapeHtml(n.title)}
+        </a>
+      </div>
+      <div class="news-meta">
+        ${n.tag ? `<span class="news-tag">${escapeHtml(n.tag)}</span>` : ''}
+        <span>📰 ${escapeHtml(n.source || '')}</span>
+        <span style="margin-left:auto">${new Date(n.fav_at).toLocaleDateString('zh-CN')}</span>
+        <button class="btn btn-ghost btn-sm" data-unfav="${escapeHtml(n.title)}" style="padding:2px 8px">移除</button>
+      </div>
+    </div>
+  `).join('');
+  wrap.querySelectorAll('[data-unfav]').forEach(el => {
+    el.onclick = () => {
+      const title = el.dataset.unfav;
+      setFavs(getFavs().filter(x => x.title !== title));
+      renderNews(); renderNewsHistory();
+    };
+  });
+}
+
+/* --- 子源切换 --- */
+document.querySelectorAll('#news-source-row .source-chip').forEach(c => {
+  c.onclick = () => {
+    document.querySelectorAll('#news-source-row .source-chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    NewsState.source = c.dataset.source;
+    NewsState.newsData = [];
+    loadNews();
+  };
+});
+
+/* --- 刷新按钮 --- */
+document.getElementById('news-refresh').onclick = loadNews;
+
+
+/* =========================================
+   模块 2：股市复盘（API 接入 - 腾讯股票接口）
+========================================= */
+// 腾讯接口：v_sh000001="1~上证指数~000001~现价~昨收~今开~..."
+// 字段索引：1=市场, 2=名称, 3=代码, 4=现价, 5=昨收, 6=今开, 33=涨跌幅, 34=涨跌额
+const STOCK_INDICES = [
+  { code: 'sh000001', name: '上证指数' },
+  { code: 'sz399001', name: '深证成指' },
+  { code: 'sz399006', name: '创业板指' },
+  { code: 'sh000300', name: '沪深300' },
+  { code: 'sh000016', name: '上证50' },
+  { code: 'sh000688', name: '科创50' },
+];
+// 行业板块指数（腾讯行业指数，GBK 编码）
+const STOCK_SECTORS = [
+  { code: 'sh000037', name: '医药' },
+  { code: 'sh000038', name: '机械' },
+  { code: 'sh000040', name: '制造' },
+  { code: 'sh000041', name: '电子' },
+  { code: 'sh000042', name: '石化' },
+  { code: 'sh000043', name: '钢铁' },
+  { code: 'sh000044', name: '建筑' },
+  { code: 'sh000045', name: '建材' },
+  { code: 'sh000046', name: '食品饮料' },
+  { code: 'sh000047', name: '计算机' },
+  { code: 'sh000048', name: '通信' },
+  { code: 'sh000050', name: '汽车' },
+];
+const StockState = { loaded: false };
+
+function parseTencentQuote(text, expectedCode) {
+  // 找到 v_code="..." 并解析
+  const lines = text.split(';').map(s => s.trim()).filter(Boolean);
+  for (const line of lines) {
+    const m = line.match(/^v_(\w+)="(.+)"$/);
+    if (!m) continue;
+    const code = m[1];
+    const fields = m[2].split('~');
+    if (fields.length < 35) continue;
+    if (expectedCode && code !== expectedCode) continue;
+    return {
+      name: fields[1],
+      code: fields[2],
+      price: parseFloat(fields[3]) || 0,
+      prevClose: parseFloat(fields[4]) || 0,
+      open: parseFloat(fields[5]) || 0,
+      // 涨跌额=fields[31]，涨跌幅=fields[32]
+      changeAmount: parseFloat(fields[31]) || 0,
+      changePercent: parseFloat(fields[32]) || 0,
+      high: parseFloat(fields[33]) || 0,
+      low: parseFloat(fields[34]) || 0,
+      time: fields[30] || '',
+    };
+  }
+  return null;
+}
+
+async function loadStockIndices() {
+  const wrap = document.getElementById('stock-indices');
+  const status = document.getElementById('stock-status');
+  wrap.innerHTML = '<div class="loading"><div class="loading-spinner"></div>正在获取实时行情…</div>';
+  status.className = 'fetch-status'; status.textContent = '';
+
+  const codes = STOCK_INDICES.map(i => i.code).join(',');
+  try {
+    const res = await fetch(`https://qt.gtimg.cn/q=${codes}`);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    // 腾讯接口返回 GBK 编码，必须用 TextDecoder('gbk') 解码，否则中文乱码
+    const buf = await res.arrayBuffer();
+    const text = new TextDecoder('gbk').decode(buf);
+    const items = STOCK_INDICES.map(idx => {
+      const q = parseTencentQuote(text, idx.code);
+      if (!q) return null;
+      const change = q.price - q.prevClose;
+      const pct = q.prevClose ? (change / q.prevClose * 100) : 0;
+      return { ...idx, ...q, change, pct };
+    }).filter(Boolean);
+
+    if (!items.length) throw new Error('解析失败');
+
+    wrap.innerHTML = items.map(it => {
+      const up = it.pct >= 0;
+      const color = up ? '#e74c3c' : '#27ae60';  // A 股红涨绿跌
+      const arrow = up ? '▲' : '▼';
+      return `
+        <div class="stock-index-item" style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:600;color:var(--text)">${escapeHtml(it.name)}</div>
+            <div style="font-size:11px;color:var(--muted)">${escapeHtml(it.code)} · ${escapeHtml(it.time)}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:18px;font-weight:700;color:${color}">${it.price.toFixed(2)}</div>
+            <div style="font-size:12px;color:${color}">${arrow} ${Math.abs(it.change).toFixed(2)} (${Math.abs(it.pct).toFixed(2)}%)</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    status.textContent = `✓ 已更新 · ${new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}`;
+    status.className = 'fetch-status success';
+  } catch (e) {
+    console.warn('股票 API 失败', e);
+    wrap.innerHTML = `
+      <div class="stock-index-item" style="background:#fff;padding:12px;border-radius:10px;border:1px solid var(--border);margin-bottom:8px">
+        <div style="font-weight:600">⚠️ 数据获取失败</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">点击右上角「⟳ 刷新」重试</div>
+      </div>`;
+    status.textContent = '⚠️ 网络异常，请稍后重试';
+    status.className = 'fetch-status error';
+  }
+}
+
+async function loadStockSectors() {
+  const wrap = document.getElementById('stock-sectors');
+  if (!wrap) return;
+  wrap.innerHTML = '<div class="loading"><div class="loading-spinner"></div>正在获取板块数据…</div>';
+
+  const codes = STOCK_SECTORS.map(s => s.code).join(',');
+  try {
+    const res = await fetch(`https://qt.gtimg.cn/q=${codes}`);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const buf = await res.arrayBuffer();
+    const text = new TextDecoder('gbk').decode(buf);
+
+    const items = STOCK_SECTORS.map(sec => {
+      const q = parseTencentQuote(text, sec.code);
+      if (!q) return null;
+      const change = q.price - q.prevClose;
+      const pct = q.prevClose ? (change / q.prevClose * 100) : 0;
+      return { ...sec, ...q, change, pct };
+    }).filter(Boolean);
+
+    if (!items.length) throw new Error('解析失败');
+
+    // 按涨跌幅排序展示
+    items.sort((a, b) => b.pct - a.pct);
+
+    wrap.innerHTML = items.map(it => {
+      const up = it.pct >= 0;
+      const color = up ? '#e74c3c' : '#27ae60';
+      const arrow = up ? '▲' : '▼';
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid var(--mint-50)">
+          <span style="font-size:13px;color:var(--text);font-weight:500">${escapeHtml(it.name)}</span>
+          <span style="font-size:12px;color:${color};font-weight:600">${arrow} ${Math.abs(it.pct).toFixed(2)}%</span>
+        </div>
+      `;
+    }).join('');
+  } catch (e) {
+    console.warn('板块 API 失败', e);
+    wrap.innerHTML = '<div style="padding:12px;color:var(--muted);font-size:12px;text-align:center">⚠️ 板块数据获取失败，点击刷新重试</div>';
+  }
+}
+
+async function loadStockRank(rankType) {
+  const wrap = document.getElementById('stock-rank');
+  wrap.innerHTML = '<div class="loading"><div class="loading-spinner"></div>正在获取榜单…</div>';
+
+  // 新浪财经 A 股榜单（CORS 支持）
+  // sort=changepercent 涨跌幅 / amount 成交额 / turnoverratio 换手率
+  const rankMap = {
+    '涨幅榜': { sort: 'changepercent', asc: 0 },
+    '跌幅榜': { sort: 'changepercent', asc: 1 },
+    '成交额榜': { sort: 'amount', asc: 0 },
+  };
+  const cfg = rankMap[rankType];
+  const url = `https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?page=1&num=12&sort=${cfg.sort}&asc=${cfg.asc}&node=hs_a&symbol=&_s_r_a=auto`;
+  try {
+    const res = await fetch(url);
+    const items = await res.json();
+    if (!Array.isArray(items) || !items.length) throw new Error('空数据');
+
+    wrap.innerHTML = items.map((it, i) => {
+      const price = parseFloat(it.trade) || 0;
+      const pct = parseFloat(it.changepercent) || 0;
+      const up = pct >= 0;
+      const color = up ? '#e74c3c' : '#27ae60';
+      const arrow = up ? '▲' : '▼';
+      const amt = parseFloat(it.amount) || 0;
+      return `
+        <div class="hot-item">
+          <div class="hot-rank ${i < 3 ? (i===0?'top1':i===1?'top2':'top3') : 'other'}">${i+1}</div>
+          <div class="hot-info">
+            <div class="hot-title">${escapeHtml(it.name)} <span style="color:var(--muted);font-size:11px">${escapeHtml(it.code)}</span></div>
+            <div class="hot-meta">
+              <span style="color:${color};font-weight:600">${price.toFixed(2)} ${arrow} ${Math.abs(pct).toFixed(2)}%</span>
+              ${amt ? `<span>💰 ${(amt/100000000).toFixed(1)}亿</span>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  } catch (e) {
+    wrap.innerHTML = '<div class="empty"><div class="empty-emoji">📊</div>榜单获取失败，点击刷新重试</div>';
+  }
+}
+
+function bindStock() {
+  // 刷新按钮：同时刷新指数、板块、榜单
+  document.getElementById('stock-refresh').onclick = () => {
+    loadStockIndices();
+    loadStockSectors();
+    loadStockRank(document.querySelector('#stock-rank-row .source-chip.active')?.dataset.rank || '涨幅榜');
+  };
+  document.querySelectorAll('#stock-rank-row .source-chip').forEach(c => {
+    c.onclick = () => {
+      document.querySelectorAll('#stock-rank-row .source-chip').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      loadStockRank(c.dataset.rank);
+    };
+  });
+  // 进入模块时首次加载
+  loadStockIndices();
+  loadStockSectors();
+  loadStockRank('涨幅榜');
+}
+
+function flash(id, text) {
+  const b = document.getElementById(id);
+  if (!b) return;
+  const orig = b.textContent;
+  b.textContent = text;
+  b.style.background = 'var(--mint-300)';
+  setTimeout(() => { b.textContent = orig; b.style.background = ''; }, 1200);
+}
+
+/* =========================================
+   模块 3：每日锻炼
+========================================= */
+const EX_KEYS = ['rehab','jin','chang','lanqi'];
+const EX_NAMES = { rehab:'产后康复', jin:'金刚功', chang:'长寿功', lanqi:'太极揽气' };
+
+function getEx() { return STORE.get('data_workout', {}); }
+function setEx(d) { STORE.set('data_workout', d); }
+
+function bindExercises() {
+  EX_KEYS.forEach(k => {
+    const dateData = (getEx()[today()] || {});
+    // 勾选
+    const check = document.getElementById('ex-' + k);
+    if (dateData[k]?.done) check.classList.add('done');
+    check.onclick = () => {
+      const all = getEx();
+      const d = all[today()] || {};
+      d[k] = d[k] || {};
+      d[k].done = !d[k].done;
+      all[today()] = d;
+      setEx(all);
+      check.classList.toggle('done');
+      updateWorkoutStats();
+    };
+    // 时长
+    const dur = document.querySelector(`[data-ex-dur="${k}"]`);
+    dur.value = dateData[k]?.dur || '';
+    dur.oninput = () => {
+      const all = getEx();
+      const d = all[today()] || {};
+      d[k] = d[k] || {};
+      d[k].dur = +dur.value || 0;
+      all[today()] = d;
+      setEx(all);
+      updateWorkoutStats();
+    };
+    // 备注
+    const note = document.querySelector(`[data-ex-note="${k}"]`);
+    note.value = dateData[k]?.note || '';
+    note.oninput = () => {
+      const all = getEx();
+      const d = all[today()] || {};
+      d[k] = d[k] || {};
+      d[k].note = note.value;
+      all[today()] = d;
+      setEx(all);
+    };
+  });
+}
+
+function updateWorkoutStats() {
+  // 本月打卡天数：今日所有三项至少完成一项算一天
+  const all = getEx();
+  const d = todayObj();
+  const ym = `${d.getFullYear()}-${fmt(d.getMonth()+1)}`;
+  const days = new Set();
+  Object.keys(all).filter(k => k.startsWith(ym)).forEach(date => {
+    const dd = all[date];
+    if (EX_KEYS.some(k => dd[k]?.done)) days.add(date);
+  });
+  document.getElementById('workout-month-stat').textContent = `本月已打卡 ${days.size} 天`;
+  // 连续天数
+  EX_KEYS.forEach(k => {
+    let streak = 0;
+    let cur = new Date();
+    while (true) {
+      const dk = `${cur.getFullYear()}-${fmt(cur.getMonth()+1)}-${fmt(cur.getDate())}`;
+      if (all[dk]?.[k]?.done) { streak++; cur.setDate(cur.getDate() - 1); }
+      else break;
+    }
+    document.getElementById('ex-streak-' + k).textContent = streak;
+  });
+}
+
+/* =========================================
+   模块 4：早教计划
+========================================= */
+// 宝宝出生日（可自行修改）
+const BABY_BIRTH = new Date(2026, 2, 12);  // 2026-03-12，本地时间避免时区偏移
+
+function getEduTasks() { return STORE.get('data_edu', {}); }
+function setEduTasks(d) { STORE.set('data_edu', d); }
+
+// 宝宝月龄信息（updateBabyAge 会更新）
+const BabyInfo = { month: 4, days: 142, dayInMonth: 19 };
+
+function updateBabyAge() {
+  const birth = new Date(BABY_BIRTH);
+  const td = todayObj();
+  const days = Math.floor((td - birth) / 86400000) + 1;
+  document.getElementById('baby-age-num').textContent = days;
+  document.getElementById('baby-age-num2').textContent = days;
+  // 月龄按日历月份计算（更符合儿保标准）
+  let m = (td.getFullYear() - birth.getFullYear()) * 12 + (td.getMonth() - birth.getMonth());
+  // 若当日日期 < 出生日期的日，说明本月还没到，月龄减 1
+  if (td.getDate() < birth.getDate()) m--;
+  if (m < 0) m = 0;
+  // 月内天数：从出生日到今日的剩余天数
+  const lastBirthDay = new Date(td.getFullYear(), td.getMonth(), birth.getDate());
+  let d;
+  if (td.getDate() >= birth.getDate()) {
+    d = td.getDate() - birth.getDate();
+  } else {
+    // 跨月，上月出生日到本月出生日的天数 - (出生日 - 今日)
+    const prevBirth = new Date(td.getFullYear(), td.getMonth() - 1, birth.getDate());
+    d = Math.round((td - prevBirth) / 86400000);
+  }
+  document.getElementById('baby-age-month').textContent = m;
+  document.getElementById('baby-age-day').textContent = d;
+  // 保存当前月龄供早教任务匹配使用
+  BabyInfo.month = m;
+  BabyInfo.days = days;
+  BabyInfo.dayInMonth = d;
+}
+
+/* 按月龄分段的蒙氏早教任务（0-12 月） */
+const EDU_BY_MONTH = {
+  0: [
+    { name: '黑白卡视觉追视', dur: 5, note: '在眼前 20-30cm 缓慢移动' },
+    { name: '俯卧抬头练习', dur: 5, note: '每次 1-2 分钟，锻炼颈背肌' },
+    { name: '轻柔抚触按摩', dur: 10, note: '四肢→躯干→背部顺序' },
+    { name: '声音追踪(沙锤/铃铛)', dur: 3, note: '左右耳交替' },
+    { name: '面对面做夸张表情', dur: 5, note: '模仿宝宝声音' },
+  ],
+  1: [
+    { name: '彩色卡视觉追视', dur: 5, note: '红黄蓝高对比色' },
+    { name: '俯卧抬头 45°', dur: 8, note: '胸前垫小毛巾辅助' },
+    { name: '摇铃抓握练习', dur: 5, note: '放入手心引导握紧' },
+    { name: '被动操(上肢伸展)', dur: 5, note: '配合儿歌节奏' },
+    { name: '镜子自我认知', dur: 3, note: '抱到镜前观察反应' },
+  ],
+  2: [
+    { name: '俯卧抬头 90°', dur: 10, note: '用玩具引导抬头' },
+    { name: '主动抓握训练', dur: 8, note: '悬挂玩具引导伸手' },
+    { name: 'a/o 元音对话', dur: 5, note: '夸张口型等待回应' },
+    { name: '翻身预备(侧卧)', dur: 5, note: '轻推后背辅助' },
+    { name: '追踪移动物体', dur: 5, note: '上下左右移动' },
+  ],
+  3: [
+    { name: '主动翻身练习', dur: 10, note: '玩具诱导从仰到侧' },
+    { name: '双手中线抓握', dur: 8, note: '摇铃放胸前中线' },
+    { name: '咿呀学语对话', dur: 8, note: '回应宝宝的元音组合' },
+    { name: '拉坐抬头训练', dur: 5, note: '握手指缓慢拉起' },
+    { name: '不同质地触觉体验', dur: 5, note: '丝巾/毛绒/木块' },
+  ],
+  4: [
+    { name: '连续翻身训练', dur: 10, note: '仰→侧→俯流畅衔接' },
+    { name: '双手传递玩具', dur: 8, note: '引导左右手互换' },
+    { name: '名字反应训练', dur: 5, note: '不同方位呼唤' },
+    { name: '靠坐练习', dur: 8, note: '靠垫支撑 2-3 分钟' },
+    { name: '因果游戏(敲击出声)', dur: 5, note: '敲打玩具建立因果' },
+    { name: '躲猫猫(Peek-a-boo)', dur: 5, note: '用手帕遮脸游戏' },
+  ],
+  5: [
+    { name: '独坐支撑练习', dur: 10, note: '三角靠垫辅助 5 分钟' },
+    { name: '主动抓握小物', dur: 8, note: '小积木/摇铃精准抓' },
+    { name: '辅食体验(米糊)', dur: 15, note: '观察吞咽与过敏' },
+    { name: '镜中影像互动', dur: 5, note: '指认五官' },
+    { name: '积木换手+敲击', dur: 5, note: '双手各持一块对敲' },
+    { name: '儿歌节奏拍手', dur: 5, note: '示范拍手节奏' },
+  ],
+  6: [
+    { name: '独坐片刻', dur: 10, note: '无支撑 1-2 分钟' },
+    { name: '撕纸精细动作', dur: 8, note: '提供软纸巾' },
+    { name: '物体永恒性游戏', dur: 5, note: '布盖玩具找出来' },
+    { name: '爬行预备(腹部离地)', dur: 10, note: '毛巾托腹辅助' },
+    { name: 'b/m 辅音模仿', dur: 5, note: 'ba-ba ma-ma 慢速' },
+  ],
+};
+
+function getEduTasksForMonth(month) {
+  // 取当前月龄和上月任务合并（覆盖月龄过渡期）
+  const cur = EDU_BY_MONTH[month] || EDU_BY_MONTH[5] || [];
+  const prev = month > 0 ? (EDU_BY_MONTH[month - 1] || []) : [];
+  // 当前月龄任务为主，上月保留 2 项作为巩固
+  const main = cur.map(t => ({ ...t, month: month }));
+  const review = prev.slice(0, 2).map(t => ({ ...t, name: t.name + '（巩固）', dur: Math.max(3, t.dur - 3), month: month - 1 }));
+  return [...main, ...review];
+}
+
+const DEFAULT_EDU_TASKS = getEduTasksForMonth(4);
+
+function renderEdu() {
+  const all = getEduTasks();
+  const todayData = all[today()] || { tasks: [], feedback: '' };
+  // 根据当前月龄动态生成早教任务（每月龄匹配不同项目）
+  const monthTasks = getEduTasksForMonth(BabyInfo.month);
+  // 若当天尚未初始化、任务数不匹配、或旧数据缺少 month 字段，则重新生成
+  const needRegen = !todayData.tasks || todayData.tasks.length === 0
+    || todayData.tasks.length !== monthTasks.length
+    || (todayData.tasks.length > 0 && todayData.tasks[0].month === undefined);
+  if (needRegen) {
+    todayData.tasks = monthTasks.map((t, i) => ({
+      id: 'e_' + today() + '_' + i,
+      name: t.name,
+      dur: t.dur,
+      guide: t.note || '',   // 指导说明（来自月龄数据）
+      month: t.month,        // 所属月龄
+      reaction: '',           // 用户记录的宝宝反应
+      done: false,
+    }));
+    all[today()] = todayData;
+    setEduTasks(all);
+  }
+  const wrap = document.getElementById('edu-tasks');
+  wrap.innerHTML = todayData.tasks.map(t => `
+    <div class="edu-task ${t.done ? 'done' : ''}">
+      <div class="todo-check ${t.done ? 'done' : ''}" data-edu-check="${t.id}"></div>
+      <div class="edu-task-info">
+        <div class="edu-task-name">${escapeHtml(t.name)} <span style="display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#fff;background:var(--mint-500);padding:4px 9px;border-radius:11px;margin-left:6px;font-weight:600;line-height:1.2;min-height:22px;white-space:nowrap;vertical-align:middle;box-sizing:border-box">${t.month !== undefined ? t.month + '月龄' : ''}</span></div>
+        <div class="edu-task-meta">⏱ 建议 ${t.dur} 分钟${t.guide ? ' · ' + escapeHtml(t.guide) : ''}</div>
+        <input class="edu-task-input" data-edu-reaction="${t.id}" placeholder="宝宝反应 / 表现记录" value="${escapeHtml(t.reaction || '')}" />
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('baby-feedback').value = todayData.feedback || '';
+
+  // 更新月龄区间标签（如 "4-5 月龄"）
+  const monthLabel = document.getElementById('edu-month-label');
+  if (monthLabel) monthLabel.textContent = `${BabyInfo.month}-${BabyInfo.month + 1} 月龄`;
+
+  wrap.querySelectorAll('[data-edu-check]').forEach(el => {
+    el.onclick = () => {
+      const a = getEduTasks();
+      const td = a[today()];
+      const it = td.tasks.find(x => x.id === el.dataset.eduCheck);
+      it.done = !it.done;
+      setEduTasks(a);
+      renderEdu();
+    };
+  });
+  wrap.querySelectorAll('[data-edu-reaction]').forEach(el => {
+    el.oninput = () => {
+      const a = getEduTasks();
+      const td = a[today()];
+      const it = td.tasks.find(x => x.id === el.dataset.eduReaction);
+      it.reaction = el.value;
+      setEduTasks(a);
+    };
+  });
+}
+
+document.getElementById('edu-add').onclick = () => {
+  openModal({
+    title: '新增早教任务',
+    body: `
+      <div class="form-field"><label class="form-label">任务名</label><input class="form-input" id="ef-name" placeholder="如：黑白卡追视" /></div>
+      <div class="form-field"><label class="form-label">建议时长（分钟）</label><input class="form-input" id="ef-dur" type="number" value="5" /></div>
+    `,
+    onOk: () => {
+      const n = val('ef-name'); const du = +val('ef-dur') || 5;
+      if (!n) { alert('请填写任务名'); return false; }
+      const a = getEduTasks();
+      const td = a[today()] || { tasks: [], feedback: '' };
+      td.tasks.push({ id: 'e_' + today() + '_' + Date.now(), name: n, dur: du, done: false, note: '' });
+      a[today()] = td;
+      setEduTasks(a);
+      renderEdu();
+      return true;
+    }
+  });
+};
+
+document.getElementById('baby-save').onclick = () => {
+  const a = getEduTasks();
+  const td = a[today()] || { tasks: [] };
+  td.feedback = document.getElementById('baby-feedback').value;
+  a[today()] = td;
+  setEduTasks(a);
+  flash('baby-save', '✓ 已保存');
+};
+
+/* =========================================
+   模块 5：英语学习
+========================================= */
+const IELTS_LIST = [
+  { title:'The History of Coffee', dur:'3:42', diff:'Section 3', scene:'生活类',
+    script:'Coffee was first discovered in Ethiopia in the 9th century, according to legend, by a goat herder named Kaldi. He noticed his goats became energetic after eating berries from a certain tree. The practice of roasting and brewing coffee beans spread to the Middle East in the 15th century, and by the 17th century, coffeehouses had become popular across Europe. Today, coffee is the second most traded commodity in the world after oil.' },
+  { title:'Urban Farming Revolution', dur:'4:15', diff:'Section 3', scene:'环境类',
+    script:'Urban farming is transforming cities around the world. Rooftop gardens, vertical farms, and community plots are providing fresh produce to city dwellers while reducing carbon emissions from transportation. In Singapore, vertical farms now produce 10% of the country\'s vegetables. Critics argue that yields are still too low to be commercially viable, but proponents believe technology will close the gap within a decade.' },
+  { title:'The Science of Sleep', dur:'3:58', diff:'Section 4', scene:'健康类',
+    script:'Sleep is essential for cognitive function and overall health. During sleep, the brain consolidates memories and clears metabolic waste. Adults should aim for 7-9 hours per night, yet nearly one-third of adults regularly get less. Chronic sleep deprivation is linked to obesity, heart disease, and impaired immune function. Researchers recommend maintaining a consistent sleep schedule and limiting screen time before bed.' },
+  { title:'Renewable Energy Trends', dur:'4:30', diff:'Section 4', scene:'科技类',
+    script:'Renewable energy sources now account for over 30% of global electricity generation. Solar and wind power lead the way, with costs falling 90% over the past decade. Battery storage technology is advancing rapidly, solving the intermittency problem. By 2030, renewables are expected to surpass coal as the largest source of electricity worldwide, marking a historic transition in the energy sector.' },
+  { title:'The Psychology of Money', dur:'3:50', diff:'Section 3', scene:'商业类',
+    script:'How people think about money often matters more than how much they have. Behavioral economists have found that personal experiences, cultural background, and even the language we speak influence financial decisions. For example, the way we frame a choice—gain versus loss—can dramatically alter our willingness to take risks. Understanding these biases is key to making better financial choices.' },
+];
+
+function getIeltsIdx() { return STORE.get('ielts_idx', 0); }
+function setIeltsIdx(i) { STORE.set('ielts_idx', i); }
+
+function renderIelts() {
+  const i = getIeltsIdx() % IELTS_LIST.length;
+  const item = IELTS_LIST[i];
+  document.getElementById('ielts-title').textContent = item.title;
+  document.getElementById('ielts-dur').textContent = item.dur;
+  document.getElementById('ielts-diff').textContent = item.diff;
+  document.getElementById('ielts-scene').textContent = item.scene;
+  document.getElementById('ielts-script').textContent = item.script;
+}
+
+document.getElementById('ielts-next').onclick = () => {
+  setIeltsIdx(getIeltsIdx() + 1);
+  renderIelts();
+};
+
+function bindEnglish() {
+  const all = STORE.get('data_english', {});
+  const td = all[today()] || {};
+  // Duolingo 打卡（仅勾选，无手动输入）
+  const duo = document.getElementById('duo-check');
+  if (td.duo_done) duo.classList.add('done');
+  duo.onclick = () => {
+    const a = STORE.get('data_english', {});
+    const d = a[today()] || {};
+    d.duo_done = !d.duo_done;
+    a[today()] = d;
+    STORE.set('data_english', a);
+    duo.classList.toggle('done');
+    updateEnglishStats();
+  };
+  updateEnglishStats();
+  renderBookRecommend();
+}
+
+function updateEnglishStats() {
+  const all = STORE.get('data_english', {});
+  const d = todayObj();
+  const ym = `${d.getFullYear()}-${fmt(d.getMonth()+1)}`;
+  // 本月多邻国打卡天数
+  const days = Object.keys(all).filter(k => k.startsWith(ym) && all[k].duo_done).length;
+  document.getElementById('english-month-stat').textContent = `本月打卡 ${days} 天`;
+}
+
+/* 英文绘本推荐库（适合 0-3 岁亲子共读） */
+const BOOK_LIST = [
+  { title: 'The Very Hungry Caterpillar', author: 'Eric Carle', age: '0-3岁', emoji: '🐛',
+    desc: '经典好饿毛毛虫，学数字、星期、食物，洞洞书设计宝宝爱摸' },
+  { title: 'Brown Bear, Brown Bear, What Do You See?', author: 'Bill Martin Jr.', age: '0-3岁', emoji: '🐻',
+    desc: '韵律重复句式，认识颜色和动物，朗朗上口适合跟读' },
+  { title: 'Goodnight Moon', author: 'Margaret Wise Brown', age: '0-2岁', emoji: '🌙',
+    desc: '睡前经典，向房间万物道晚安，舒缓节奏助入眠' },
+  { title: 'Where\'s Spot?', author: 'Eric Hill', age: '0-2岁', emoji: '🐕',
+    desc: '翻翻书鼻祖，找小狗Spot，培养物体永恒性认知' },
+  { title: 'Dear Zoo', author: 'Rod Campbell', age: '0-3岁', emoji: '📦',
+    desc: '翻翻书，动物园寄来各种宠物，悬念互动感强' },
+  { title: 'Pat the Bunny', author: 'Dorothy Kunhardt', age: '0-2岁', emoji: '🐰',
+    desc: '触觉书鼻祖，摸兔毛、照镜子、闻花香，多感官刺激' },
+  { title: 'Guess How Much I Love You', author: 'Sam McBratney', age: '1-3岁', emoji: '🌰',
+    desc: '大兔子小兔子比爱，温馨睡前故事，表达爱意' },
+  { title: 'The Going to Bed Book', author: 'Sandra Boynton', age: '0-3岁', emoji: '🛁',
+    desc: '动物们睡前洗澡刷牙，搞笑节奏，建立睡前仪式' },
+  { title: 'Moo, Baa, La La La!', author: 'Sandra Boynton', age: '0-2岁', emoji: '🐄',
+    desc: '动物叫声拟声词，配合夸张表情读，逗趣互动' },
+  { title: 'Peek-a Who?', author: 'Nina Laden', age: '0-2岁', emoji: '👁️',
+    desc: '洞洞书猜猜看，色彩鲜明，每页一个惊喜' },
+  { title: 'I Kissed the Baby!', author: 'Mary Murphy', age: '0-2岁', emoji: '🐤',
+    desc: '各种动物炫耀亲吻小鸭，大色块对比，适合朗读' },
+  { title: 'Counting Kisses', author: 'Karen Katz', age: '0-2岁', emoji: '💋',
+    desc: '从10到1倒数亲吻，认识身体部位，亲子互动' },
+];
+
+function renderBookRecommend() {
+  const wrap = document.getElementById('book-recommend');
+  if (!wrap) return;
+  // 按日期轮换，每天推荐一本
+  const td = todayObj();
+  const dayIdx = Math.floor((td - new Date(2026, 0, 1)) / 86400000);
+  const idx = dayIdx % BOOK_LIST.length;
+  const book = BOOK_LIST[idx];
+  wrap.innerHTML = `
+    <div style="background:linear-gradient(135deg,var(--mint-50),var(--mint-100));border-radius:10px;padding:14px;border-left:3px solid var(--mint-500)">
+      <div style="display:flex;align-items:flex-start;gap:10px">
+        <div style="font-size:32px;line-height:1">${book.emoji}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:700;font-size:14px;color:var(--text);line-height:1.3">${escapeHtml(book.title)}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:3px">✍️ ${escapeHtml(book.author)} · 👶 ${escapeHtml(book.age)}</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--mint-800);line-height:1.5;margin-top:8px">${escapeHtml(book.desc)}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px">📚 共 ${BOOK_LIST.length} 本推荐 · 每日轮换</div>
+    </div>
+  `;
+}
+
+/* =========================================
+   模块 6：亲子口语
+========================================= */
+const SCENES = [
+  { id: 'morning',  emoji: '🌅', name: '起床',  en: 'Morning' },
+  { id: 'feeding',  emoji: '🍼', name: '喂食',  en: 'Feeding' },
+  { id: 'diaper',   emoji: '🧷', name: '换尿布', en: 'Diaper' },
+  { id: 'bath',     emoji: '🛁', name: '洗澡',  en: 'Bath' },
+  { id: 'sleep',    emoji: '🌙', name: '哄睡',  en: 'Sleep' },
+  { id: 'play',     emoji: '🧸', name: '玩耍',  en: 'Play' },
+  { id: 'outing',   emoji: '🚶‍♀️', name: '外出',  en: 'Outing' },
+  { id: 'touch',    emoji: '💆', name: '抚触',  en: 'Touch' },
+];
+
+const PHRASES = {
+  morning: [
+    { en: "Good morning, sunshine!", zh: "早安，小太阳！" },
+    { en: "Did you sleep well?", zh: "睡得好吗？" },
+    { en: "Let's stretch together.", zh: "我们一起伸个懒腰吧。" },
+    { en: "Look, it's a brand new day!", zh: "看，又是崭新的一天！" },
+    { en: "Mommy's here, smile for me~", zh: "妈妈在呢，对我笑一笑～" },
+    { en: "Time to wake up, baby.", zh: "宝贝，该起床啦。" },
+  ],
+  feeding: [
+    { en: "Are you hungry?", zh: "饿了吗？" },
+    { en: "Here's your milk, yummy!", zh: "喝奶奶啦，真香！" },
+    { en: "Take your time, slowly.", zh: "慢慢来，不着急。" },
+    { en: "Good job, all done!", zh: "真棒，全部喝完啦！" },
+    { en: "Burp time, gentle pats.", zh: "拍拍嗝，轻轻拍。" },
+    { en: "Does it taste good?", zh: "好吃吗？" },
+  ],
+  diaper: [
+    { en: "Let's change your diaper.", zh: "我们换个尿布吧。" },
+    { en: "Lift up your legs, please.", zh: "把腿抬起来哦。" },
+    { en: "Fresh and clean now!", zh: "干净清爽啦！" },
+    { en: "Such a brave baby!", zh: "真是个勇敢的宝宝！" },
+    { en: "All better, mommy's done.", zh: "都好了，妈妈做完啦。" },
+  ],
+  bath: [
+    { en: "Bath time, splash splash!", zh: "洗澡啦，哗啦哗啦！" },
+    { en: "Let's test the water first.", zh: "我们先试试水温。" },
+    { en: "Wash your little hands.", zh: "洗洗你的小手。" },
+    { en: "Rinse your hair, close your eyes.", zh: "洗头发啦，闭上眼睛。" },
+    { en: "You're so cute in bubbles!", zh: "泡泡里的你真可爱！" },
+    { en: "All clean, time to dry off.", zh: "洗干净啦，该擦干啦。" },
+  ],
+  sleep: [
+    { en: "Time for bed, sweet dreams.", zh: "该睡觉啦，好梦哦。" },
+    { en: "Shh, mommy's singing to you.", zh: "嘘，妈妈给你唱首歌。" },
+    { en: "Close your eyes, relax.", zh: "闭上眼睛，放轻松。" },
+    { en: "I'm right here, always.", zh: "妈妈一直在呢。" },
+    { en: "Shhhh…", zh: "嘘……" },
+    { en: "Good night, my little star.", zh: "晚安，我的小星星。" },
+  ],
+  play: [
+    { en: "Look what mommy has!", zh: "看，妈妈带了什么！" },
+    { en: "Can you reach for it?", zh: "能抓到它吗？" },
+    { en: "Wow, you did it!", zh: "哇，你做到了！" },
+    { en: "Let's shake the rattle.", zh: "我们一起摇沙锤。" },
+    { en: "Where did it go? Peek-a-boo!", zh: "它去哪啦？躲猫猫！" },
+    { en: "High five! Great job!", zh: "击个掌！真棒！" },
+  ],
+  outing: [
+    { en: "Let's go outside!", zh: "我们出门啦！" },
+    { en: "Feel the breeze, so nice.", zh: "感受微风，真舒服。" },
+    { en: "Look at the trees and birds.", zh: "看，大树和小鸟。" },
+    { en: "Stay close to mommy, okay?", zh: "紧挨着妈妈，好吗？" },
+    { en: "What a beautiful day!", zh: "天气真好呀！" },
+  ],
+  touch: [
+    { en: "Gentle touch, feel relaxed?", zh: "轻轻抚摸，舒服吗？" },
+    { en: "Round and round on your belly.", zh: "在肚肚上画圈圈。" },
+    { en: "Press softly on your feet.", zh: "轻轻按按你的小脚丫。" },
+    { en: "Mommy's hands are warm.", zh: "妈妈的手暖暖的。" },
+    { en: "Does that tickle?", zh: "痒不痒呀？" },
+  ],
+};
+
+function getOralFavs() { return STORE.get('oral_fav', []); }
+function setOralFavs(f) { STORE.set('oral_fav', f); }
+function isOralFav(s, p) { return getOralFavs().some(x => x.s === s && x.en === p.en); }
+function toggleOralFav(s, p) {
+  const f = getOralFavs();
+  const idx = f.findIndex(x => x.s === s && x.en === p.en);
+  if (idx >= 0) f.splice(idx, 1); else f.push({ s, en: p.en, zh: p.zh });
+  setOralFavs(f);
+}
+
+// 当前激活的场景
+let curScene = SCENES[0].id;
+
+function renderScenes() {
+  // 渲染场景 Tab
+  const tabsWrap = document.getElementById('scenes-tabs');
+  tabsWrap.innerHTML = SCENES.map(s => `
+    <div class="platform-tab ${s.id === curScene ? 'active' : ''}" data-scene="${s.id}">
+      ${s.emoji} ${s.name}
+    </div>
+  `).join('');
+  tabsWrap.querySelectorAll('.platform-tab').forEach(el => {
+    el.onclick = () => {
+      curScene = el.dataset.scene;
+      renderScenes();
+    };
+  });
+  // 渲染当前场景的例句
+  renderScenePhrases();
+}
+
+function renderScenePhrases() {
+  const wrap = document.getElementById('scene-phrases');
+  const s = SCENES.find(x => x.id === curScene);
+  const phrases = PHRASES[curScene] || [];
+  wrap.innerHTML = `
+    <div style="font-size:13px;color:var(--mint-700);font-weight:600;margin-bottom:8px;padding:6px 0">
+      ${s.emoji} ${s.name} · ${s.en}（${phrases.length} 句）
+    </div>
+    ${phrases.map(p => `
+      <div class="phrase-item">
+        <div class="phrase-info">
+          <div class="phrase-en">${escapeHtml(p.en)}</div>
+          <div class="phrase-zh">${escapeHtml(p.zh)}</div>
+        </div>
+        <span class="phrase-fav ${isOralFav(curScene, p) ? 'faved' : ''}" data-fav-en="${escapeHtml(p.en)}">${isOralFav(curScene, p) ? '❤' : '♡'}</span>
+      </div>
+    `).join('')}
+  `;
+  wrap.querySelectorAll('.phrase-fav').forEach(el => {
+    el.onclick = () => {
+      const en = el.dataset.favEn;
+      const ph = PHRASES[curScene].find(x => x.en === en);
+      toggleOralFav(curScene, ph);
+      renderScenePhrases();
+    };
+  });
+}
+
+document.getElementById('oral-fav').onclick = () => {
+  const favs = getOralFavs();
+  if (!favs.length) { alert('还没有收藏的句子，点击句尾的 ♡ 即可收藏～'); return; }
+  const sceneName = (sid) => {
+    const s = SCENES.find(x => x.id === sid);
+    return s ? `${s.emoji} ${s.name}` : sid;
+  };
+  openModal({
+    title: '❤️ 我的收藏',
+    body: `<div class="phrases-list">${favs.map(f => `
+      <div class="phrase-item">
+        <div class="phrase-info">
+          <div class="phrase-en">${escapeHtml(f.en)}</div>
+          <div class="phrase-zh">${escapeHtml(f.zh)} <span style="color:var(--mint-500);font-size:11px">· ${sceneName(f.s)}</span></div>
+        </div>
+      </div>
+    `).join('')}</div>`,
+    onOk: () => true
+  });
+};
+
+/* =========================================
+   通用弹窗
+========================================= */
+const modal = document.getElementById('modal');
+function openModal({ title, body, onOk }) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = body;
+  modal.classList.add('show');
+  const okBtn = document.getElementById('modal-ok');
+  const close = () => modal.classList.remove('show');
+  okBtn.onclick = () => { if (onOk() !== false) close(); };
+  document.getElementById('modal-cancel').onclick = close;
+  document.getElementById('modal-close').onclick = close;
+  modal.onclick = (e) => { if (e.target === modal) close(); };
+}
+function val(id) { return document.getElementById(id)?.value?.trim() || ''; }
+
+/* =========================================
+   Service Worker 注册（PWA）
+========================================= */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then((reg) => console.log('[SW] registered:', reg.scope))
+      .catch((err) => console.warn('[SW] failed:', err));
+  });
+}
+
+/* =========================================
+   初始化
+========================================= */
+function init() {
+  autoCheckinAll();
+  bindTodoModule('workout');
+  // 新闻模块（无待办，只读 API）
+  loadNews();
+  renderNewsHistory();
+  // 股市复盘（API 接入）
+  bindStock();
+  StockState.loaded = true;
+  // 锻炼打卡
+  bindExercises();
+  // 早教
+  updateBabyAge();
+  renderEdu();
+  // 英语
+  renderIelts();
+  bindEnglish();
+  // 亲子口语
+  renderScenes();
+
+  // 切换到模块时触发对应模块的数据加载
+  document.querySelectorAll('.nav-item').forEach(item => {
+    const origClick = item.onclick;
+    item.onclick = () => {
+      origClick && origClick.call(item);
+      const m = item.dataset.module;
+      if (m === 'stock' && !StockState.loaded) { bindStock(); StockState.loaded = true; }
+      if (m === 'news' && !NewsState.newsData.length) loadNews();
+    };
+  });
+
+  // 浮动按钮：锻炼模块用 ✓ 打卡
+  const fab = document.getElementById('fab');
+  const updateFab = () => {
+    const cur = document.querySelector('.module.active')?.id?.replace('module-', '');
+    fab.style.display = (cur === 'workout') ? 'flex' : 'none';
+  };
+  document.querySelectorAll('.module').forEach(m => new MutationObserver(updateFab).observe(m, { attributes: true }));
+  updateFab();
+  fab.title = '今日锻炼打卡';
+  fab.textContent = '✓';
+  fab.onclick = () => {
+    const s = getCalState('workout');
+    if (!s.signed[today()]) {
+      s.signed[today()] = Date.now();
+      saveCalState('workout', s);
+      renderCalendar('workout');
+      flash('fab', '✓');
+    } else {
+      flash('fab', '已打卡');
+    }
+  };
+}
+
+init();
+</script>
+</body>
+</html>
